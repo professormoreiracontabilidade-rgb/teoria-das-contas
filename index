@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teoria das Contas</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#081f3f;
+  color:#fff;
+}
+
+.app{
+  max-width:430px;
+  margin:auto;
+  min-height:100vh;
+  padding:18px;
+  background:linear-gradient(180deg,#0b2f63,#06162f);
+}
+
+.card{
+  background:#ffffff;
+  color:#111;
+  border-radius:24px;
+  padding:24px;
+  min-height:78vh;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
+  display:none;
+  animation:fade .3s ease-in-out;
+}
+
+.card.active{
+  display:block;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-size:30px;
+  color:#082b5f;
+  text-align:center;
+  margin-top:0;
+}
+
+h2{
+  font-size:26px;
+  color:#0b3c7a;
+  margin-top:0;
+}
+
+h3{
+  font-size:22px;
+  color:#145a9e;
+}
+
+p, li{
+  font-size:21px;
+  line-height:1.45;
+}
+
+.emoji{
+  font-size:42px;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.destaque{
+  background:#e8f2ff;
+  border-left:8px solid #0b63ce;
+  padding:16px;
+  border-radius:14px;
+  font-size:21px;
+  margin:15px 0;
+}
+
+.mapa{
+  background:#f4f8ff;
+  border:2px dashed #0b63ce;
+  padding:16px;
+  border-radius:16px;
+  font-family:Arial, sans-serif;
+  font-size:20px;
+  line-height:1.5;
+  white-space:pre-line;
+  color:#111;
+}
+
+.macete{
+  background:#fff4cc;
+  border-left:8px solid #f0a500;
+  padding:16px;
+  border-radius:14px;
+  font-size:21px;
+  margin-top:15px;
+}
+
+.quadro{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  font-size:18px;
+}
+
+.quadro th{
+  background:#0b3c7a;
+  color:white;
+  padding:10px;
+}
+
+.quadro td{
+  border:1px solid #ccc;
+  padding:10px;
+  vertical-align:top;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:18px;
+}
+
+button{
+  flex:1;
+  border:none;
+  border-radius:14px;
+  padding:15px 8px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.prev{
+  background:#d9e8ff;
+  color:#063263;
+}
+
+.next{
+  background:#14a44d;
+  color:white;
+}
+
+.restart{
+  background:#ffcf33;
+  color:#111;
+}
+
+.progress{
+  text-align:center;
+  font-size:17px;
+  margin:12px 0;
+  color:#dbeaff;
+  font-weight:bold;
+}
+
+.footer{
+  text-align:center;
+  margin-top:14px;
+  color:#dbeaff;
+  font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="progress" id="progress"></div>
+
+<!-- 1 -->
+<section class="card active">
+  <div class="emoji">📚</div>
+  <h1>Teoria das Contas</h1>
+  <p>Vamos aprender de forma simples as principais teorias das contas cobradas em provas.</p>
+
+  <div class="destaque">
+    ✅ Personalista<br>
+    ✅ Materialística<br>
+    ✅ Patrimonialista<br>
+    ✅ Outras teorias
+  </div>
+
+  <div class="macete">
+    🎯 A teoria mais importante atualmente é a <b>Teoria Patrimonialista</b>.
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="card">
+  <div class="emoji">🧠</div>
+  <h2>Mapa Mental Geral</h2>
+
+  <div class="mapa">
+TEORIA DAS CONTAS
+│
+├── Personalista
+│   └── Contas = Pessoas
+│
+├── Materialística
+│   └── Entradas e saídas de valores
+│
+└── Patrimonialista
+    └── Patrimônio da entidade
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="card">
+  <div class="emoji">👤</div>
+  <h2>Teoria Personalista</h2>
+
+  <p>Segundo essa teoria, as contas são tratadas como se fossem <b>pessoas</b>.</p>
+
+  <div class="destaque">
+    É uma visão mais jurídica da Contabilidade.
+  </div>
+
+  <div class="mapa">
+TEORIA PERSONALISTA
+│
+├── Proprietários
+├── Correspondentes
+└── Consignatários
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="card">
+  <div class="emoji">👑</div>
+  <h2>Proprietários</h2>
+
+  <p>Representam as contas ligadas aos donos da entidade.</p>
+
+  <div class="destaque">
+    ✅ Patrimônio Líquido<br>
+    ✅ Receitas<br>
+    ✅ Despesas
+  </div>
+
+  <p><b>Exemplos:</b></p>
+  <ul>
+    <li>Capital Social</li>
+    <li>Reserva Legal</li>
+    <li>Receita de Vendas</li>
+    <li>CMV</li>
+    <li>Despesas Financeiras</li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section class="card">
+  <div class="emoji">🤝</div>
+  <h2>Correspondentes</h2>
+
+  <p>São as pessoas com quem a entidade possui relação jurídica.</p>
+
+  <div class="destaque">
+    ✅ Direitos<br>
+    ✅ Obrigações
+  </div>
+
+  <p><b>Exemplos:</b></p>
+  <ul>
+    <li>Clientes</li>
+    <li>Duplicatas a Receber</li>
+    <li>Fornecedores</li>
+    <li>Empréstimos a Pagar</li>
+    <li>Salários a Pagar</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="card">
+  <div class="emoji">📦</div>
+  <h2>Consignatários</h2>
+
+  <p>São os responsáveis pela guarda dos bens da empresa.</p>
+
+  <div class="destaque">
+    ✅ Representam bens do Ativo.
+  </div>
+
+  <p><b>Exemplos:</b></p>
+  <ul>
+    <li>Caixa</li>
+    <li>Bancos</li>
+    <li>Estoques</li>
+    <li>Veículos</li>
+    <li>Terrenos</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="card">
+  <div class="emoji">🚨</div>
+  <h2>Macete da Personalista</h2>
+
+  <div class="mapa">
+PERSONALISTA
+│
+├── P = Proprietários
+├── C = Correspondentes
+└── C = Consignatários
+
+MACETE: PCC
+  </div>
+
+  <div class="macete">
+    🎯 Se a questão falar em contas como pessoas, pense na <b>Teoria Personalista</b>.
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="card">
+  <div class="emoji">📊</div>
+  <h2>Teoria Materialística</h2>
+
+  <p>Para essa teoria, as contas não são pessoas.</p>
+
+  <p>Elas representam apenas entradas e saídas de valores.</p>
+
+  <div class="mapa">
+TEORIA MATERIALÍSTICA
+│
+├── Contas Integrais
+└── Contas Diferenciais
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="card">
+  <div class="emoji">📦</div>
+  <h2>Contas Integrais</h2>
+
+  <p>Representam:</p>
+
+  <div class="destaque">
+    ✅ Ativo<br>
+    ✅ Passivo Exigível
+  </div>
+
+  <p><b>Exemplos:</b></p>
+  <ul>
+    <li>Caixa</li>
+    <li>Clientes</li>
+    <li>Estoques</li>
+    <li>Fornecedores</li>
+    <li>Empréstimos a Pagar</li>
+  </ul>
+</section>
+
+<!-- 10 -->
+<section class="card">
+  <div class="emoji">📈</div>
+  <h2>Contas Diferenciais</h2>
+
+  <p>Representam:</p>
+
+  <div class="destaque">
+    ✅ Patrimônio Líquido<br>
+    ✅ Receitas<br>
+    ✅ Despesas
+  </div>
+
+  <p><b>Exemplos:</b></p>
+  <ul>
+    <li>Capital Social</li>
+    <li>Reserva Legal</li>
+    <li>Receita de Vendas</li>
+    <li>Despesa de Salários</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section class="card">
+  <div class="emoji">🚨</div>
+  <h2>Macete da Materialística</h2>
+
+  <div class="mapa">
+MATERIALÍSTICA
+│
+├── Integrais
+│   └── Ativo + Passivo
+│
+└── Diferenciais
+    └── PL + Receitas + Despesas
+  </div>
+
+  <div class="macete">
+    🎯 Integral lembra estrutura patrimonial básica: Ativo e Passivo.
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="card">
+  <div class="emoji">🏆</div>
+  <h2>Teoria Patrimonialista</h2>
+
+  <p>É a teoria utilizada atualmente pela Contabilidade.</p>
+
+  <div class="destaque">
+    Ela divide as contas em dois grandes grupos.
+  </div>
+
+  <div class="mapa">
+TEORIA PATRIMONIALISTA
+│
+├── Contas Patrimoniais
+└── Contas de Resultado
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="card">
+  <div class="emoji">🏢</div>
+  <h2>Contas Patrimoniais</h2>
+
+  <p>Representam a situação patrimonial da entidade.</p>
+
+  <div class="destaque">
+    ✅ Ativo<br>
+    ✅ Passivo<br>
+    ✅ Patrimônio Líquido
+  </div>
+
+  <p><b>Exemplos:</b></p>
+  <ul>
+    <li>Caixa</li>
+    <li>Estoques</li>
+    <li>Clientes</li>
+    <li>Fornecedores</li>
+    <li>Capital Social</li>
+  </ul>
+</section>
+
+<!-- 14 -->
+<section class="card">
+  <div class="emoji">💰</div>
+  <h2>Contas de Resultado</h2>
+
+  <p>Representam o desempenho da empresa.</p>
+
+  <div class="destaque">
+    ✅ Receitas<br>
+    ✅ Despesas
+  </div>
+
+  <p><b>Exemplos:</b></p>
+  <ul>
+    <li>Receita de Vendas</li>
+    <li>Receita Financeira</li>
+    <li>CMV</li>
+    <li>Despesa de Aluguel</li>
+    <li>Despesa de Salários</li>
+  </ul>
+</section>
+
+<!-- 15 -->
+<section class="card">
+  <div class="emoji">🎯</div>
+  <h2>Resumo da Patrimonialista</h2>
+
+  <div class="mapa">
+PATRIMONIALISTA
+│
+├── Patrimoniais
+│   ├── Ativo
+│   ├── Passivo
+│   └── Patrimônio Líquido
+│
+└── Resultado
+    ├── Receitas
+    └── Despesas
+  </div>
+
+  <div class="macete">
+    ⭐ É a teoria mais cobrada e mais importante para provas.
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="card">
+  <div class="emoji">📌</div>
+  <h2>Quadro Comparativo</h2>
+
+  <table class="quadro">
+    <tr>
+      <th>Teoria</th>
+      <th>Classificação</th>
+    </tr>
+    <tr>
+      <td>Personalista</td>
+      <td>Proprietários, Correspondentes e Consignatários</td>
+    </tr>
+    <tr>
+      <td>Materialística</td>
+      <td>Integrais e Diferenciais</td>
+    </tr>
+    <tr>
+      <td>Patrimonialista</td>
+      <td>Patrimoniais e Resultado</td>
+    </tr>
+  </table>
+</section>
+
+<!-- 17 -->
+<section class="card">
+  <div class="emoji">🧠</div>
+  <h2>Outras Teorias</h2>
+
+  <div class="mapa">
+OUTRAS TEORIAS
+│
+├── Contismo
+├── Controlismo
+├── Reditualismo
+└── Aziendalismo
+  </div>
+
+  <p>Essas teorias aparecem menos, mas podem cair em prova.</p>
+</section>
+
+<!-- 18 -->
+<section class="card">
+  <div class="emoji">🖊️</div>
+  <h2>Contismo</h2>
+
+  <p>A preocupação principal é com a conta e com a escrituração.</p>
+
+  <div class="mapa">
+CONTISMO
+│
+└── Objeto:
+    Conta / Escrituração
+  </div>
+
+  <div class="macete">
+    Contismo lembra <b>conta</b>.
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="card">
+  <div class="emoji">🎮</div>
+  <h2>Controlismo</h2>
+
+  <p>O objeto da Contabilidade seria o controle.</p>
+
+  <div class="mapa">
+CONTROLISMO
+│
+├── Controle prévio
+├── Controle concomitante
+└── Controle subsequente
+  </div>
+
+  <div class="macete">
+    Controlismo lembra <b>controle</b>.
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="card">
+  <div class="emoji">💵</div>
+  <h2>Reditualismo</h2>
+
+  <p>O objeto da Contabilidade seria o rédito.</p>
+
+  <div class="destaque">
+    Rédito = lucro ou prejuízo do exercício.
+  </div>
+
+  <div class="macete">
+    Reditualismo lembra <b>resultado</b>.
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="card">
+  <div class="emoji">🏭</div>
+  <h2>Aziendalismo</h2>
+
+  <p>O objeto de estudo seria a azienda.</p>
+
+  <div class="mapa">
+AZIENDA
+│
+├── Pessoas
+├── Patrimônio
+└── Administração
+  </div>
+
+  <div class="macete">
+    Azienda lembra empresa organizada.
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="card">
+  <div class="emoji">🚀</div>
+  <h2>Resumo Final</h2>
+
+  <div class="mapa">
+PERSONALISTA
+→ Contas = Pessoas
+
+MATERIALÍSTICA
+→ Entradas e Saídas
+
+PATRIMONIALISTA
+→ Patrimônio da Entidade
+
+CONTISMO
+→ Conta
+
+CONTROLISMO
+→ Controle
+
+REDITUALISMO
+→ Resultado
+
+AZIENDALISMO
+→ Azienda
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="card">
+  <div class="emoji">🏁</div>
+  <h1>Parabéns!</h1>
+
+  <p>Você concluiu a revisão sobre Teoria das Contas.</p>
+
+  <div class="destaque">
+    Agora lembre-se:<br><br>
+    ⭐ A teoria atual é a <b>Patrimonialista</b>.<br><br>
+    ⭐ Ela divide as contas em <b>patrimoniais</b> e <b>de resultado</b>.
+  </div>
+</section>
+
+<div class="nav">
+  <button class="prev" onclick="voltar()">⬅️ Voltar</button>
+  <button class="restart" onclick="reiniciar()">🔄 Reiniciar</button>
+  <button class="next" onclick="avancar()">Avançar ➡️</button>
+</div>
+
+<div class="footer">
+  Curso de Contabilidade Professor Moreira
+</div>
+
+</div>
+
+<script>
+let telaAtual = 0;
+const telas = document.querySelectorAll('.card');
+const progress = document.getElementById('progress');
+
+function mostrarTela(){
+  telas.forEach((tela, index)=>{
+    tela.classList.toggle('active', index === telaAtual);
+  });
+
+  progress.innerText = `Tela ${telaAtual + 1} de ${telas.length}`;
+
+  localStorage.setItem('teoriaContasTelaAtual', telaAtual);
+}
+
+function avancar(){
+  if(telaAtual < telas.length - 1){
+    telaAtual++;
+    mostrarTela();
+  }
+}
+
+function voltar(){
+  if(telaAtual > 0){
+    telaAtual--;
+    mostrarTela();
+  }
+}
+
+function reiniciar(){
+  telaAtual = 0;
+  localStorage.removeItem('teoriaContasTelaAtual');
+  mostrarTela();
+}
+
+window.onload = function(){
+  const salva = localStorage.getItem('teoriaContasTelaAtual');
+  if(salva !== null){
+    telaAtual = parseInt(salva);
+  }
+  mostrarTela();
+}
+</script>
+
+</body>
+</html>
